@@ -86,6 +86,236 @@
   .hotspot-about{left:65.15%;width:11.4%}
   .hotspot-contact{left:76.55%;width:11.45%}
   .hotspot-explore{left:8.2%;top:38.6%;width:20.3%;height:3.2%;border-radius:999px}
+
+  /* ---------- living banner: motion overlays on the photo ----------
+     A quiet "lights, camera, action" loop layered over the banner
+     image: the lamps breathe, dust drifts through the window light,
+     the edit timeline plays, the colour wheels turn — and every
+     nine seconds the clapperboard lifts and snaps, answered by a
+     glint on the lens. Everything is pointer-events:none and sits
+     under the menu hotspots, so the printed menu keeps working. */
+  .banner-nav{z-index:2}
+  .banner-fx{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+  .banner-fx span,.banner-fx div{position:absolute;pointer-events:none}
+  .banner-fx.fx-paused *{animation-play-state:paused!important}
+
+  /* warm shaft of window light, slowly breathing */
+  .fx-window-light{
+    inset:0;mix-blend-mode:screen;
+    background:linear-gradient(112deg,transparent 52%,rgba(255,205,140,.13) 66%,rgba(255,190,110,.05) 76%,transparent 88%);
+    animation:fx-breathe 7.5s ease-in-out infinite;
+  }
+  @keyframes fx-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+
+  /* dust motes drifting in the light; the layer counter-parallaxes
+     against the banner as you scroll, so the air has depth */
+  .fx-dust{inset:0;transform:translateY(calc(var(--plx,0px) * -0.35))}
+  .fx-dust i{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,226,170,.95),rgba(255,200,120,0) 70%);
+    opacity:0;will-change:transform,opacity;
+    animation:fx-drift linear infinite;
+  }
+  @keyframes fx-drift{
+    0%{transform:translate(0,0);opacity:0}
+    12%{opacity:var(--o,.7)}
+    55%{opacity:calc(var(--o,.7) * .55)}
+    88%{opacity:var(--o,.7)}
+    100%{transform:translate(var(--dx,14px),var(--dy,-46px));opacity:0}
+  }
+
+  /* lamp glows: soft halos that breathe, with a rare filament dip */
+  .fx-glow{border-radius:50%;mix-blend-mode:screen;transform:translate(-50%,-50%)}
+  .fx-lamp-glow{
+    left:21.7%;top:48.6%;width:36%;aspect-ratio:1;
+    background:radial-gradient(circle,rgba(255,176,84,.32),rgba(255,140,50,.1) 42%,transparent 68%);
+    animation:fx-lamp 9s ease-in-out -4s infinite;
+  }
+  .fx-lamp-core{
+    left:21.7%;top:48.6%;width:13%;aspect-ratio:1;
+    background:radial-gradient(circle,rgba(255,232,190,.55),rgba(255,180,90,.16) 55%,transparent 72%);
+    animation:fx-lamp 9s ease-in-out -4s infinite;
+  }
+  /* the cone of light the desk lamp throws onto the desk */
+  .fx-lamp-cone{
+    left:7%;top:47.5%;width:31%;height:11%;mix-blend-mode:screen;
+    background:linear-gradient(180deg,rgba(255,190,105,.18),rgba(255,160,70,0) 88%);
+    clip-path:polygon(47% 0,58% 0,96% 100%,4% 100%);
+    filter:blur(7px);
+    animation:fx-breathe 5.2s ease-in-out infinite;
+  }
+  @keyframes fx-lamp{
+    0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(.96)}
+    18%{opacity:.95;transform:translate(-50%,-50%) scale(1.03)}
+    34%{opacity:.8}
+    36%{opacity:.55}
+    38%{opacity:.88}
+    58%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
+    71%{opacity:.9}
+    72.5%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+    76%{opacity:.85;transform:translate(-50%,-50%) scale(1)}
+  }
+  .fx-bulb-glow{
+    left:97.4%;top:30.9%;width:17%;aspect-ratio:1;
+    background:radial-gradient(circle,rgba(255,190,100,.55),rgba(255,150,60,.15) 45%,transparent 70%);
+    animation:fx-bulb 6.4s ease-in-out infinite;
+  }
+  .fx-bulb-core{
+    left:97.4%;top:30.9%;width:4.6%;aspect-ratio:1;
+    background:radial-gradient(circle,rgba(255,240,205,.95),rgba(255,190,100,.3) 60%,transparent 75%);
+    animation:fx-bulb 6.4s ease-in-out infinite;
+  }
+  @keyframes fx-bulb{
+    0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}
+    42%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+    63%{opacity:.9}
+    64.5%{opacity:.5}
+    66%{opacity:.95}
+    67.5%{opacity:.62}
+    69%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
+  }
+
+  /* camera: a blinking tally light and a lens that catches the
+     light each time the clapper snaps */
+  .fx-tally{
+    left:4.1%;top:49.2%;width:1.5%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,#FF6A4D,#C62F14 70%,transparent 78%);
+    box-shadow:0 0 10px 2px rgba(255,80,50,.55);
+    transform:translate(-50%,-50%);
+    animation:fx-tally 2.4s ease-in-out infinite;
+  }
+  @keyframes fx-tally{0%,100%{opacity:.25}50%{opacity:1}}
+  .fx-lens-glint{
+    left:17.8%;top:54.4%;width:7.5%;aspect-ratio:1;mix-blend-mode:screen;
+    background:radial-gradient(circle,rgba(255,244,220,.95),rgba(255,196,110,.35) 34%,transparent 66%);
+    transform:translate(-50%,-50%) scale(.4);opacity:0;
+    animation:fx-glint 9s ease-in-out -4s infinite;
+  }
+  .fx-lens-glint::before,.fx-lens-glint::after{
+    content:"";position:absolute;left:50%;top:50%;
+    background:linear-gradient(90deg,transparent,rgba(255,230,190,.85),transparent);
+    transform:translate(-50%,-50%);
+  }
+  .fx-lens-glint::before{width:150%;height:2px}
+  .fx-lens-glint::after{width:2px;height:150%;background:linear-gradient(180deg,transparent,rgba(255,230,190,.85),transparent)}
+  @keyframes fx-glint{
+    0%,66%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(0deg)}
+    70%{opacity:.55;transform:translate(-50%,-50%) scale(.8) rotate(18deg)}
+    72.5%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(32deg)}
+    78%,100%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(48deg)}
+  }
+  /* focus ring breathing around the lens glass */
+  .fx-lens-ring{
+    left:17.8%;top:54.4%;width:5.4%;aspect-ratio:.62;border-radius:50%;
+    border:1.5px solid rgba(255,214,160,.5);mix-blend-mode:screen;
+    transform:translate(-50%,-50%);
+    animation:fx-focus 5.6s ease-in-out infinite;
+  }
+  @keyframes fx-focus{
+    0%,100%{opacity:.18;transform:translate(-50%,-50%) scale(.92)}
+    50%{opacity:.55;transform:translate(-50%,-50%) scale(1.08)}
+  }
+
+  /* monitors: scanlines, a travelling sheen, the timeline playhead
+     on the left screen and turning colour wheels on the right */
+  .fx-monitor{overflow:hidden;border-radius:3px;mix-blend-mode:screen}
+  .fx-monitor-left{left:21.4%;top:42.4%;width:18.4%;height:11.8%}
+  .fx-monitor-right{left:40.7%;top:44.1%;width:16%;height:9.8%}
+  .fx-monitor::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(180deg,rgba(190,230,255,.05) 0 1px,transparent 1px 3px);
+  }
+  .fx-monitor::after{
+    content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:42%;
+    background:linear-gradient(100deg,transparent,rgba(210,235,255,.16),transparent);
+    transform:translateX(-160%) skewX(-14deg);
+    animation:fx-sheen 9s ease-in-out -4s infinite;
+  }
+  @keyframes fx-sheen{
+    0%,64%{transform:translateX(-160%) skewX(-14deg)}
+    80%,100%{transform:translateX(340%) skewX(-14deg)}
+  }
+  .fx-playhead{
+    left:5%;bottom:9%;width:2px;height:17%;border-radius:2px;
+    background:rgba(255,190,100,.95);
+    box-shadow:0 0 8px 1px rgba(255,170,80,.7);
+    animation:fx-playhead 7s linear infinite;
+  }
+  @keyframes fx-playhead{from{left:5%}to{left:95%}}
+  .fx-wave-glow{
+    left:4%;right:4%;bottom:3%;height:24%;
+    background:linear-gradient(180deg,transparent,rgba(120,220,255,.22));
+    animation:fx-breathe 3.8s ease-in-out infinite;
+  }
+  .fx-wheel{
+    top:48%;width:15%;aspect-ratio:1;border-radius:50%;
+    background:conic-gradient(from 0deg,rgba(255,90,90,.8),rgba(255,210,90,.8),rgba(110,255,150,.8),rgba(90,200,255,.8),rgba(200,120,255,.8),rgba(255,90,90,.8));
+    -webkit-mask:radial-gradient(circle,transparent 58%,#000 62%,#000 88%,transparent 94%);
+    mask:radial-gradient(circle,transparent 58%,#000 62%,#000 88%,transparent 94%);
+    opacity:.5;transform:translate(-50%,-50%);
+    animation:fx-wheel 11s linear infinite;
+  }
+  .fx-wheel-1{left:25%}.fx-wheel-2{left:49%;animation-direction:reverse}.fx-wheel-3{left:73%}
+  @keyframes fx-wheel{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+  /* clapperboard: a striped stick laid over the printed one lifts,
+     holds, then snaps shut on the beat; a dark patch beneath it
+     stands in for the shadowed gear behind, and a ring of light
+     rolls out from the clap */
+  .fx-clapper-cover{
+    left:80.2%;top:49.7%;width:20.2%;height:6%;
+    background:linear-gradient(180deg,#101616,#0a0f10 70%);
+    clip-path:polygon(0 40%,100% 2%,100% 58%,0 96%);
+    -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 96%,transparent);
+    mask:linear-gradient(90deg,transparent,#000 7%,#000 96%,transparent);
+    opacity:.92;
+  }
+  .fx-clapper-stick{
+    left:80.9%;top:52.55%;width:18.9%;height:1.55%;
+    border-radius:2px;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.3)),
+      repeating-linear-gradient(112deg,#E9E2D2 0 4.6%,#14181A 4.6% 9.2%);
+    box-shadow:0 3px 8px rgba(0,0,0,.55);
+    transform:rotate(-10.5deg);
+    transform-origin:3% 88%;
+    animation:fx-clap 9s ease-in-out -4s infinite;
+  }
+  @keyframes fx-clap{
+    0%,58%{transform:rotate(-10.5deg)}
+    66%{transform:rotate(-27deg)}
+    70.5%{transform:rotate(-27.5deg)}
+    72.5%{transform:rotate(-9.6deg)}
+    74.5%{transform:rotate(-11.6deg)}
+    77%,100%{transform:rotate(-10.5deg)}
+  }
+  .fx-snap-ring{
+    left:90.5%;top:52.6%;width:16%;aspect-ratio:1;border-radius:50%;
+    border:2px solid rgba(255,205,140,.75);mix-blend-mode:screen;
+    transform:translate(-50%,-50%) scale(.25);opacity:0;
+    animation:fx-ring 9s ease-out -4s infinite;
+  }
+  @keyframes fx-ring{
+    0%,71.5%{opacity:0;transform:translate(-50%,-50%) scale(.25)}
+    73%{opacity:.85}
+    84%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+  }
+  /* a whisper of warm flash across the frame at the snap */
+  .fx-flash{
+    inset:0;mix-blend-mode:screen;opacity:0;
+    background:radial-gradient(90% 70% at 78% 52%,rgba(255,196,120,.5),transparent 65%);
+    animation:fx-flash 9s ease-out -4s infinite;
+  }
+  @keyframes fx-flash{
+    0%,71.5%{opacity:0}
+    73%{opacity:.32}
+    80%,100%{opacity:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .banner-fx *{animation:none!important}
+    .fx-dust,.fx-flash,.fx-snap-ring,.fx-lens-glint{display:none}
+    .fx-lamp-glow,.fx-lamp-core,.fx-bulb-glow,.fx-bulb-core{opacity:.7}
+  }
   .hero-banner img{
     width:min(100vw, calc(100svh * 1086 / 1448), 900px);
     height:auto;
@@ -595,6 +825,29 @@
     <div class="hero-banner">
       <div class="hero-banner-frame">
         <img src="assets/hero-banner.jpg" alt="Saeed Ansari seated in a director's chair in his editing studio, looking up toward the window light, with storyboards, editing monitors, a clapperboard and camera gear around him" width="1086" height="1448" fetchpriority="high">
+        <div class="banner-fx" id="bannerFx" aria-hidden="true">
+          <div class="fx-window-light"></div>
+          <div class="fx-dust" id="bannerDust"></div>
+          <span class="fx-lamp-cone"></span>
+          <span class="fx-glow fx-lamp-glow"></span>
+          <span class="fx-glow fx-lamp-core"></span>
+          <span class="fx-glow fx-bulb-glow"></span>
+          <span class="fx-glow fx-bulb-core"></span>
+          <span class="fx-tally"></span>
+          <span class="fx-lens-ring"></span>
+          <span class="fx-lens-glint"></span>
+          <div class="fx-monitor fx-monitor-left"><span class="fx-playhead"></span></div>
+          <div class="fx-monitor fx-monitor-right">
+            <span class="fx-wave-glow"></span>
+            <span class="fx-wheel fx-wheel-1"></span>
+            <span class="fx-wheel fx-wheel-2"></span>
+            <span class="fx-wheel fx-wheel-3"></span>
+          </div>
+          <span class="fx-clapper-cover"></span>
+          <span class="fx-clapper-stick"></span>
+          <span class="fx-snap-ring"></span>
+          <span class="fx-flash"></span>
+        </div>
         <nav class="banner-nav" aria-label="Main navigation">
           <a class="hotspot hotspot-menu hotspot-home" href="#home" aria-label="Home"></a>
           <a class="hotspot hotspot-menu hotspot-work" href="#work" aria-label="Work"></a>
@@ -1282,9 +1535,44 @@
     revealEls.forEach(function(el){ el.classList.add("in"); });
   }
 
+  /* living banner: seed the dust motes that drift through the
+     window light and around the lamps, and pause every banner
+     animation while the hero is off screen */
+  var bannerFx = document.getElementById("bannerFx");
+  var bannerDust = document.getElementById("bannerDust");
+  if (bannerFx && bannerDust && !reduceMotion) {
+    for (var d = 0; d < 44; d++) {
+      var mote = document.createElement("i");
+      /* most motes gather in the window shaft and the lamp glow,
+         the rest wander the whole frame */
+      var zone = Math.random();
+      var mx, my;
+      if (zone < 0.55) { mx = 52 + Math.random() * 34; my = 4 + Math.random() * 48; }
+      else if (zone < 0.8) { mx = 8 + Math.random() * 30; my = 38 + Math.random() * 26; }
+      else { mx = 4 + Math.random() * 92; my = 8 + Math.random() * 72; }
+      var size = 1.5 + Math.random() * 2.6;
+      mote.style.left = mx.toFixed(1) + "%";
+      mote.style.top = my.toFixed(1) + "%";
+      mote.style.width = size.toFixed(1) + "px";
+      mote.style.height = size.toFixed(1) + "px";
+      mote.style.setProperty("--o", (0.35 + Math.random() * 0.55).toFixed(2));
+      mote.style.setProperty("--dx", (Math.random() * 36 - 10).toFixed(0) + "px");
+      mote.style.setProperty("--dy", (-30 - Math.random() * 55).toFixed(0) + "px");
+      mote.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + "s";
+      mote.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+      bannerDust.appendChild(mote);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(entries){
+        bannerFx.classList.toggle("fx-paused", !entries[0].isIntersecting);
+      }, { threshold: 0.02 }).observe(bannerFx);
+    }
+  }
+
   /* gentle parallax on the hero banner: the banner drifts down and
      zooms very slightly as you scroll away, the blurred echo behind
-     it moves at half that rate; eased with a lerp for smoothness */
+     it moves at half that rate; eased with a lerp for smoothness.
+     The dust layer reads the same --plx value and counter-drifts. */
   var hero = document.querySelector(".hero");
   if (hero && !reduceMotion) {
     var plxTarget = 0, plxCurrent = 0, plxRaf = null;
