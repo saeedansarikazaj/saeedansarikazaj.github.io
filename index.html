@@ -376,7 +376,7 @@
   .playlist{
     position:relative;z-index:2;margin-top:28px;padding-top:24px;
     border-top:1px solid var(--line);
-    display:grid;grid-template-columns:repeat(7,1fr);gap:14px;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:14px;
   }
   .thumb{
     position:relative;display:block;width:100%;padding:0;border:0;cursor:pointer;font-family:inherit;
@@ -652,10 +652,10 @@
           <span class="world-bar" aria-hidden="true"><i></i></span>
         </button>
         <button type="button" class="world-row" data-filter="events" aria-pressed="false"
-          data-caption="Club nights, DJs and a crowd that never stands still." data-count="1 FILM" data-cta="See the film">
+          data-caption="Club nights, DJs and a crowd that never stands still." data-count="4 FILMS" data-cta="See the films">
           <span class="world-num">02</span>
           <span class="world-name">Events <em>&amp;</em> Nightlife</span>
-          <span class="world-meta">1 film<i aria-hidden="true">→</i></span>
+          <span class="world-meta">4 films<i aria-hidden="true">→</i></span>
           <span class="world-bar" aria-hidden="true"><i></i></span>
         </button>
         <button type="button" class="world-row" data-filter="sports" aria-pressed="false"
@@ -665,9 +665,16 @@
           <span class="world-meta">3 films<i aria-hidden="true">→</i></span>
           <span class="world-bar" aria-hidden="true"><i></i></span>
         </button>
+        <button type="button" class="world-row" data-filter="cinematic" aria-pressed="false"
+          data-caption="Short cinematic pieces — mood, light and story." data-count="2 FILMS" data-cta="See the films">
+          <span class="world-num">04</span>
+          <span class="world-name">Cinematic</span>
+          <span class="world-meta">2 films<i aria-hidden="true">→</i></span>
+          <span class="world-bar" aria-hidden="true"><i></i></span>
+        </button>
         <button type="button" class="world-row" data-filter="photos" aria-pressed="false"
           data-caption="The people, the atmosphere, the moments between the music." data-count="9 PHOTOS" data-cta="See the photos">
-          <span class="world-num">04</span>
+          <span class="world-num">05</span>
           <span class="world-name">Photography</span>
           <span class="world-meta">9 photos<i aria-hidden="true">→</i></span>
           <span class="world-bar" aria-hidden="true"><i></i></span>
@@ -678,6 +685,7 @@
           <img class="is-active" src="assets/ora.jpg" alt="" width="1080" height="1920" loading="lazy">
           <img src="assets/superfly.jpg" alt="" width="720" height="406" loading="lazy">
           <img src="assets/basketball.jpg" alt="" width="1080" height="1920" loading="lazy">
+          <img src="assets/the-butterfly.jpg" alt="" width="2160" height="3840" loading="lazy">
           <img src="assets/photo-dsc04231-thumb.jpg" alt="" width="540" height="675" loading="lazy">
           <span class="corner tl"></span><span class="corner tr"></span>
           <span class="corner bl"></span><span class="corner br"></span>
@@ -703,6 +711,7 @@
       <button class="chip" data-filter="food" aria-pressed="false">Food &amp; Hospitality</button>
       <button class="chip" data-filter="events" aria-pressed="false">Events &amp; Nightlife</button>
       <button class="chip" data-filter="sports" aria-pressed="false">Sports</button>
+      <button class="chip" data-filter="cinematic" aria-pressed="false">Cinematic</button>
       <a class="chip chip-link" href="#photos">Photos ↓</a>
     </div>
 
@@ -710,7 +719,7 @@
       <div class="cinema-ambient" aria-hidden="true"><img id="ambientImg" alt=""></div>
       <p class="now-showing">
         <span class="ns-left"><span class="ns-dot" aria-hidden="true"></span>NOW SHOWING</span>
-        <span class="ns-right"><b id="nsIndex">01 / 07</b> · <span id="nsCat">Food &amp; Hospitality</span></span>
+        <span class="ns-right"><b id="nsIndex">01 / 12</b> · <span id="nsCat">Food &amp; Hospitality</span></span>
       </p>
       <div class="screen-wrap" id="screenWrap">
         <div class="screen" id="screen">
@@ -809,7 +818,7 @@
         </ul>
         <p class="about-closing">From capturing authentic moments to crafting cinematic visuals, my goal is to turn every project into a story worth remembering.</p>
         <div class="stats">
-          <div class="stat"><b>7</b><span>Films shown here</span></div>
+          <div class="stat"><b>12</b><span>Films shown here</span></div>
           <div class="stat"><b>9</b><span>Photos shown here</span></div>
           <div class="stat"><b>3</b><span>Services, shoot to edit</span></div>
         </div>
@@ -874,11 +883,16 @@
     { src:"assets/illy-final.mp4", poster:"assets/illy-final.jpg", cat:"food", badge:"0:16" },
     { src:"assets/ora.mp4", poster:"assets/ora.jpg", cat:"food", badge:"0:34" },
     { src:"assets/superfly.mp4", poster:"assets/superfly.jpg", cat:"events", badge:"0:46", wide:true },
+    { src:"assets/apzta28.mp4", poster:"assets/apzta28.jpg", cat:"events", badge:"0:36" },
+    { src:"assets/base15.mp4", poster:"assets/base15.jpg", cat:"events", badge:"0:30" },
+    { src:"assets/frankie.mp4", poster:"assets/frankie.jpg", cat:"events", badge:"0:28" },
     { src:"assets/c0174.mp4", poster:"assets/c0174.jpg", cat:"sports", badge:"0:48" },
     { src:"assets/basketball.mp4", poster:"assets/basketball.jpg", cat:"sports", badge:"0:24" },
-    { src:"assets/connor-price.mp4", poster:"assets/connor-price.jpg", cat:"sports", badge:"0:32" }
+    { src:"assets/connor-price.mp4", poster:"assets/connor-price.jpg", cat:"sports", badge:"0:32" },
+    { src:"assets/sequence-02.mp4", poster:"assets/sequence-02.jpg", cat:"cinematic", badge:"0:16" },
+    { src:"assets/the-butterfly.mp4", poster:"assets/the-butterfly.jpg", cat:"cinematic", badge:"0:32" }
   ];
-  var CAT_NAMES = { food:"Food & Hospitality", events:"Events & Nightlife", sports:"Sports" };
+  var CAT_NAMES = { food:"Food & Hospitality", events:"Events & Nightlife", sports:"Sports", cinematic:"Cinematic" };
 
   /* ---------- screening room player ---------- */
   var cinema = document.getElementById("cinema");
