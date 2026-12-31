@@ -83,19 +83,32 @@
   }
 
   /* ---------- hero ---------- */
-  .hero{position:relative;overflow:hidden;background:#050C0E;padding-top:72px}
+  .hero{position:relative;overflow:hidden;background:#050C0E;padding-top:72px;--plx:0px;--plx-bg:0px;--plx-scale:1}
   @media (max-width:560px){.hero{padding-top:62px}}
-  /* blurred echo of the banner fills the sides on wide screens */
+  /* blurred echo of the banner fills the sides on wide screens;
+     it drifts at a slower rate than the banner for a gentle parallax */
   .hero::before{
     content:"";position:absolute;inset:-40px;
     background:url(assets/hero-banner.jpg) center 22%/cover no-repeat;
     filter:blur(56px) brightness(.5) saturate(1.05);
+    transform:translateY(var(--plx-bg)) scale(1.06);
+    will-change:transform;
+  }
+  /* fades the banner's lower edge into the page as it parallaxes down */
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:190px;z-index:1;
+    background:linear-gradient(180deg,rgba(5,12,14,0),#050C0E 78%);
+    pointer-events:none;
   }
   .hero-banner{position:relative;z-index:1;display:flex;justify-content:center}
-  .hero-banner-frame{position:relative;line-height:0}
+  .hero-banner-frame{
+    position:relative;line-height:0;
+    transform:translateY(var(--plx)) scale(var(--plx-scale));
+    will-change:transform;
+  }
   /* real link over the banner's own "Explore My Work" button */
   .explore-hotspot{
-    position:absolute;left:8%;top:63.6%;width:23.5%;height:4.4%;
+    position:absolute;left:8.2%;top:38.6%;width:20.3%;height:3.2%;
     border-radius:999px;display:block;
   }
   .explore-hotspot:hover{background:rgba(233,147,32,.14)}
@@ -105,7 +118,7 @@
     height:auto;
   }
   .hero-bar{
-    position:relative;z-index:1;
+    position:relative;z-index:2;
     display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 32px;
     padding:30px 0 40px;
   }
@@ -570,8 +583,20 @@
   .foot a:hover{color:var(--amber)}
 
 
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  /* reveal on scroll: fade/slide in as elements enter the viewport,
+     staggered within groups via the --d custom property */
+  .reveal{
+    opacity:0;transform:translateY(34px);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.21,1);
+    transition-delay:var(--d,0s);
+  }
+  .reveal-left{transform:translateX(-40px)}
+  .reveal-right{transform:translateX(40px)}
+  .reveal-zoom{transform:translateY(26px) scale(.96)}
+  /* containers holding controls slide without fading, so their
+     buttons are never invisible before the animation runs */
+  .reveal-move{opacity:1;transform:translateY(28px)}
+  .reveal-move.reveal-zoom{transform:translateY(26px) scale(.97)}
   .reveal.in{opacity:1;transform:none}
 
   @media (prefers-reduced-motion:reduce){
@@ -581,6 +606,7 @@
     .worlds-frame img.is-active{animation:none}
     .world-name,.world-num,.world-meta,.world-meta i{transition:none}
     .reveal{opacity:1;transform:none;transition:none}
+    .hero::before,.hero-banner-frame{transform:none}
     .btn,.chip,.nav,.big-play span,.photo-card img,.photo-card .expand,.lb-btn,.worlds-cta,.screen,.thumb,.cinema-ambient img{transition:none}
     .cinema.is-playing .ns-dot,.cinema.is-playing .hud-rec i,.cinema.is-playing .thumb.is-active .thumb-eq i{animation:none}
     .btn:hover,.big-play:hover span,.photo-card:hover img,.thumb:hover{transform:none}
@@ -612,19 +638,19 @@
   <div class="hero" id="home">
     <div class="hero-banner">
       <div class="hero-banner-frame">
-        <img src="assets/hero-banner.jpg" alt="Saeed Ansari Kazaj seated in a director's chair on a film set, with studio light, clapperboard and editing monitor around him" width="1086" height="1448" fetchpriority="high">
+        <img src="assets/hero-banner.jpg" alt="Saeed Ansari seated in a director's chair in his editing studio, looking up toward the window light, with storyboards, editing monitors, a clapperboard and camera gear around him" width="1086" height="1448" fetchpriority="high">
         <a class="explore-hotspot" href="#work" aria-label="Explore my work"></a>
       </div>
     </div>
     <div class="wrap hero-bar">
-      <div class="hero-bar-copy">
+      <div class="hero-bar-copy reveal reveal-left">
         <p class="avail"><i aria-hidden="true"></i>Available for new projects</p>
         <p class="hero-meta">
           <span><i aria-hidden="true"></i>Photographer &amp; videographer in Trieste, Italy</span>
           <span>Available across Friuli-Venezia Giulia</span>
         </p>
       </div>
-      <div class="hero-actions">
+      <div class="hero-actions reveal reveal-move">
         <a class="btn btn-white" href="#work">View work</a>
         <a class="btn btn-accent" href="#contact">Contact me</a>
       </div>
@@ -642,7 +668,7 @@
       <h2 id="worldsTitle">Pick a scene</h2>
       <p class="sec-sub">From quiet cafés to club nights and street courts — choose where the story starts, and open the work behind it.</p>
     </div>
-    <div class="worlds-panel" id="worldsPanel">
+    <div class="worlds-panel reveal reveal-zoom reveal-move" id="worldsPanel">
       <div class="worlds-list" role="group" aria-label="Preview a category">
         <button type="button" class="world-row is-active" data-filter="food" aria-pressed="true"
           data-caption="Cafés, aperitivo hours and tables full of people." data-count="3 FILMS" data-cta="See the films">
@@ -706,7 +732,7 @@
       <p class="sec-sub">Pick a frame from the contact sheet — the lights go down and the film plays on the big screen.</p>
     </div>
 
-    <div class="filters" role="group" aria-label="Filter work by category">
+    <div class="filters reveal reveal-move" role="group" aria-label="Filter work by category">
       <button class="chip" data-filter="all" aria-pressed="true">All</button>
       <button class="chip" data-filter="food" aria-pressed="false">Food &amp; Hospitality</button>
       <button class="chip" data-filter="events" aria-pressed="false">Events &amp; Nightlife</button>
@@ -715,7 +741,7 @@
       <a class="chip chip-link" href="#photos">Photos ↓</a>
     </div>
 
-    <div class="cinema" id="cinema">
+    <div class="cinema reveal reveal-zoom reveal-move" id="cinema">
       <div class="cinema-ambient" aria-hidden="true"><img id="ambientImg" alt=""></div>
       <p class="now-showing">
         <span class="ns-left"><span class="ns-dot" aria-hidden="true"></span>NOW SHOWING</span>
@@ -837,11 +863,11 @@
   <section id="contact" class="wrap contact">
     <h2 class="reveal">Got a venue or an event to film?</h2>
     <p class="sec-sub reveal">Send me a few lines about what you have in mind — I will reply with a concrete proposal, and we can start with a first trial video.</p>
-    <div class="contact-actions reveal">
+    <div class="contact-actions reveal reveal-move">
       <a class="btn btn-accent" href="mailto:saeed.ansarikazaj@gmail.com">Email me</a>
       <a class="btn btn-ghost" href="https://www.instagram.com/saeedansr_/" target="_blank" rel="noopener">Instagram · @saeedansr_</a>
     </div>
-    <div class="contact-alt">
+    <div class="contact-alt reveal reveal-move">
       <button type="button" id="copyEmail" title="Tap to copy">saeed.ansarikazaj@gmail.com</button>
     </div>
   </section>
@@ -866,7 +892,7 @@
 </div>
 
 <footer>
-  <div class="wrap foot">
+  <div class="wrap foot reveal reveal-move">
     <span>© <span id="year"></span> Saeed Ansari Kazaj · Trieste, Italy</span>
     <a href="mailto:saeed.ansarikazaj@gmail.com">saeed.ansarikazaj@gmail.com</a>
     <a href="https://www.instagram.com/saeedansr_/" target="_blank" rel="noopener">@saeedansr_</a>
@@ -1287,17 +1313,57 @@
   window.addEventListener("scroll", spy, { passive:true });
   spy();
 
-  /* reveal on scroll */
+  /* reveal on scroll: sections and cards fade/slide in as they enter
+     the viewport, staggered within their group */
+  function tagReveal(selector, step, perRow, moveOnly){
+    document.querySelectorAll(selector).forEach(function(el, i){
+      el.classList.add("reveal");
+      if (moveOnly) el.classList.add("reveal-move");
+      var delay = (perRow ? i % perRow : i) * step;
+      if (delay) el.style.setProperty("--d", delay + "ms");
+    });
+  }
+  tagReveal(".photo-card", 90, 3, true);
+  tagReveal(".service", 120, 0);
+  tagReveal(".stat", 110, 0);
+
   var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+          /* drop the stagger delay once the entrance has played */
+          setTimeout(function(){ e.target.style.removeProperty("--d"); }, 1100);
+        }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach(function(el){ io.observe(el); });
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* gentle parallax on the hero banner: the banner drifts down and
+     zooms very slightly as you scroll away, the blurred echo behind
+     it moves at half that rate; eased with a lerp for smoothness */
+  var hero = document.querySelector(".hero");
+  if (hero && !reduceMotion) {
+    var plxTarget = 0, plxCurrent = 0, plxRaf = null;
+    function plxTick(){
+      plxCurrent += (plxTarget - plxCurrent) * 0.09;
+      if (Math.abs(plxTarget - plxCurrent) < 0.1) plxCurrent = plxTarget;
+      hero.style.setProperty("--plx", plxCurrent.toFixed(1) + "px");
+      hero.style.setProperty("--plx-bg", (plxCurrent * 0.45).toFixed(1) + "px");
+      hero.style.setProperty("--plx-scale", (1 + plxCurrent / 2600).toFixed(4));
+      plxRaf = plxCurrent !== plxTarget ? requestAnimationFrame(plxTick) : null;
+    }
+    function plxScroll(){
+      plxTarget = Math.min(window.scrollY * 0.1, 72);
+      if (!plxRaf) plxRaf = requestAnimationFrame(plxTick);
+    }
+    window.addEventListener("scroll", plxScroll, { passive:true });
+    plxScroll();
   }
 
   /* copy email */
