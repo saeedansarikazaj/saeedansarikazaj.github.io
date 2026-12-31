@@ -49,42 +49,8 @@
   .wrap{width:min(1240px,100% - 96px);margin-inline:auto}
   @media (max-width:760px){.wrap{width:calc(100% - 40px)}}
 
-  /* ---------- nav ---------- */
-  .nav{position:fixed;inset:0 0 auto 0;z-index:60;background:linear-gradient(180deg,rgba(5,12,14,.96),rgba(5,12,14,.88));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .25s ease}
-  .nav.scrolled{background:rgba(19,43,53,.95)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:.98rem;letter-spacing:.01em;white-space:nowrap}
-  .brand-mark{
-    width:42px;height:42px;border-radius:50%;background:var(--teal);border:1px solid rgba(233,147,32,.55);color:var(--paper);
-    display:inline-flex;align-items:center;justify-content:center;
-    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:.95rem;letter-spacing:.02em;flex:none;
-  }
-  .nav-links{display:flex;align-items:center;gap:clamp(14px,3.4vw,40px)}
-  .nav-links a{
-    position:relative;text-decoration:none;font-size:.98rem;font-weight:500;color:#EAF2F1;
-    padding:12px 2px;min-height:46px;display:inline-flex;align-items:center;
-  }
-  .nav-links a::after{
-    content:"";position:absolute;left:0;right:100%;bottom:6px;height:2px;background:var(--amber);
-    transition:right .22s ease;
-  }
-  .nav-links a:hover{color:var(--amber)}
-  .nav-links a:hover::after,.nav-links a.active::after{right:0}
-  .nav-links a.active{color:var(--paper)}
-  .nav-links a:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
-  @media (max-width:860px){
-    .brand span.brand-name{display:none}
-  }
-  @media (max-width:560px){
-    .nav-in{height:62px;gap:10px}
-    .brand-mark{width:36px;height:36px;font-size:.85rem}
-    .nav-links{gap:clamp(7px,2.8vw,16px)}
-    .nav-links a{font-size:clamp(.72rem,3.4vw,.92rem);padding:10px 1px;min-height:44px}
-  }
-
   /* ---------- hero ---------- */
-  .hero{position:relative;overflow:hidden;background:#050C0E;padding-top:72px;--plx:0px;--plx-bg:0px;--plx-scale:1}
-  @media (max-width:560px){.hero{padding-top:62px}}
+  .hero{position:relative;overflow:hidden;background:#050C0E;--plx:0px;--plx-bg:0px;--plx-scale:1}
   /* blurred echo of the banner fills the sides on wide screens;
      it drifts at a slower rate than the banner for a gentle parallax */
   .hero::before{
@@ -106,15 +72,22 @@
     transform:translateY(var(--plx)) scale(var(--plx-scale));
     will-change:transform;
   }
-  /* real link over the banner's own "Explore My Work" button */
-  .explore-hotspot{
-    position:absolute;left:8.2%;top:38.6%;width:20.3%;height:3.2%;
-    border-radius:999px;display:block;
-  }
-  .explore-hotspot:hover{background:rgba(233,147,32,.14)}
-  .explore-hotspot:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  /* invisible links over the menu words and the "Explore My Work"
+     button printed in the banner image itself; each menu hotspot
+     spans the gap to its neighbours so it is easy to tap */
+  .banner-nav{position:absolute;inset:0;pointer-events:none}
+  .hotspot{position:absolute;display:block;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+  .hotspot:hover{background:rgba(233,147,32,.12)}
+  .hotspot:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .hotspot-menu{top:0;height:6.8%;border-radius:0 0 14px 14px}
+  .hotspot-home{left:31%;width:12.1%}
+  .hotspot-work{left:43.1%;width:10.75%}
+  .hotspot-services{left:53.85%;width:11.3%}
+  .hotspot-about{left:65.15%;width:11.4%}
+  .hotspot-contact{left:76.55%;width:11.45%}
+  .hotspot-explore{left:8.2%;top:38.6%;width:20.3%;height:3.2%;border-radius:999px}
   .hero-banner img{
-    width:min(100vw, calc((100svh - 72px) * 1086 / 1448), 900px);
+    width:min(100vw, calc(100svh * 1086 / 1448), 900px);
     height:auto;
   }
   .hero-bar{
@@ -248,7 +221,7 @@
 
   /* ---------- sections ---------- */
   section{padding:110px 0 0}
-  section[id]{scroll-margin-top:64px}
+  section[id]{scroll-margin-top:16px}
   @media (max-width:760px){section{padding-top:76px}}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 56px;flex-wrap:wrap;margin-bottom:44px}
   h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;letter-spacing:0}
@@ -607,30 +580,13 @@
     .world-name,.world-num,.world-meta,.world-meta i{transition:none}
     .reveal{opacity:1;transform:none;transition:none}
     .hero::before,.hero-banner-frame{transform:none}
-    .btn,.chip,.nav,.big-play span,.photo-card img,.photo-card .expand,.lb-btn,.worlds-cta,.screen,.thumb,.cinema-ambient img{transition:none}
+    .btn,.chip,.big-play span,.photo-card img,.photo-card .expand,.lb-btn,.worlds-cta,.screen,.thumb,.cinema-ambient img{transition:none}
     .cinema.is-playing .ns-dot,.cinema.is-playing .hud-rec i,.cinema.is-playing .thumb.is-active .thumb-eq i{animation:none}
     .btn:hover,.big-play:hover span,.photo-card:hover img,.thumb:hover{transform:none}
   }
 </style>
 </head>
 <body>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#home" aria-label="Saeed Ansari Kazaj — home">
-      <span class="brand-mark" aria-hidden="true">SA</span>
-      <span class="brand-name">Saeed Ansari Kazaj</span>
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#home" class="active">Home</a>
-      <a href="#work">Work</a>
-      <a href="#photos">Photos</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
 
 <main id="top">
 
@@ -639,7 +595,14 @@
     <div class="hero-banner">
       <div class="hero-banner-frame">
         <img src="assets/hero-banner.jpg" alt="Saeed Ansari seated in a director's chair in his editing studio, looking up toward the window light, with storyboards, editing monitors, a clapperboard and camera gear around him" width="1086" height="1448" fetchpriority="high">
-        <a class="explore-hotspot" href="#work" aria-label="Explore my work"></a>
+        <nav class="banner-nav" aria-label="Main navigation">
+          <a class="hotspot hotspot-menu hotspot-home" href="#home" aria-label="Home"></a>
+          <a class="hotspot hotspot-menu hotspot-work" href="#work" aria-label="Work"></a>
+          <a class="hotspot hotspot-menu hotspot-services" href="#services" aria-label="Services"></a>
+          <a class="hotspot hotspot-menu hotspot-about" href="#about" aria-label="About"></a>
+          <a class="hotspot hotspot-menu hotspot-contact" href="#contact" aria-label="Contact"></a>
+          <a class="hotspot hotspot-explore" href="#work" aria-label="Explore my work"></a>
+        </nav>
       </div>
     </div>
     <div class="wrap hero-bar">
@@ -1287,31 +1250,6 @@
     bar.style.width = Math.min(100, worldElapsed / WORLD_MS * 100) + "%";
     if (worldElapsed >= WORLD_MS) setWorld(worldIndex + 1);
   }, 100);
-
-  /* nav background after scrolling past the hero top */
-  var nav = document.getElementById("nav");
-  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 40); }
-  window.addEventListener("scroll", onScroll, { passive:true });
-  onScroll();
-
-
-  /* menu underline follows the section on screen */
-  var navLinks = document.querySelectorAll(".nav-links a");
-  var spySections = ["home","work","photos","services","about","contact"].map(function(id){
-    return document.getElementById(id);
-  });
-  function spy(){
-    var pos = window.scrollY + window.innerHeight * 0.38;
-    var current = "home";
-    spySections.forEach(function(sec){
-      if (sec && sec.offsetTop <= pos) current = sec.id;
-    });
-    navLinks.forEach(function(a){
-      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
-    });
-  }
-  window.addEventListener("scroll", spy, { passive:true });
-  spy();
 
   /* reveal on scroll: sections and cards fade/slide in as they enter
      the viewport, staggered within their group */
