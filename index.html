@@ -838,7 +838,14 @@
   }
   .contact-alt a:hover,.contact-alt button:hover{color:var(--accent)}
   .copied{color:var(--accent)!important}
-  @media (max-width:760px){.contact{padding:88px 0 84px}}
+  .contact-film{margin:0 auto 44px;width:min(420px,100%)}
+  .contact-film video{
+    display:block;width:100%;aspect-ratio:3/4;object-fit:cover;
+    border-radius:18px;background:#000;
+    border:1px solid rgba(125,167,166,.28);
+    box-shadow:0 30px 70px rgba(0,0,0,.55);
+  }
+  @media (max-width:760px){.contact{padding:88px 0 84px}.contact-film{margin-bottom:36px}}
 
   footer{border-top:1px solid var(--line);padding:30px 0}
   .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;font-weight:500}
@@ -1158,6 +1165,9 @@
 
   <!-- CONTACT -->
   <section id="contact" class="wrap contact">
+    <figure class="contact-film reveal reveal-zoom">
+      <video src="assets/contact-film-set.mp4" poster="assets/contact-film-set.jpg" autoplay muted loop playsinline preload="auto" aria-label="Behind the scenes on a film set: Saeed directing with his crew, seen from behind beside his director's chair"></video>
+    </figure>
     <h2 class="reveal">Got a venue or an event to film?</h2>
     <p class="sec-sub reveal">Send me a few lines about what you have in mind — I will reply with a concrete proposal, and we can start with a first trial video.</p>
     <div class="contact-actions reveal reveal-move">
