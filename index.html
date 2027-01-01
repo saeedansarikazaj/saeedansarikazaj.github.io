@@ -804,6 +804,13 @@
     font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;
     font-size:1.22rem;line-height:1.5;color:#E99320;
   }
+  .about-chair{margin:36px auto 0;width:min(420px,100%)}
+  .about-chair video{
+    display:block;width:100%;aspect-ratio:3/4;object-fit:cover;
+    border-radius:18px;background:#000;
+    border:1px solid rgba(125,167,166,.28);
+    box-shadow:0 30px 70px rgba(0,0,0,.55);
+  }
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;max-width:620px}
   .stat b{display:block;font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1}
   .stat b i{font-style:normal;color:var(--accent)}
@@ -1130,6 +1137,9 @@
           <li>Commercial &amp; Brand Content</li>
         </ul>
         <p class="about-closing">From capturing authentic moments to crafting cinematic visuals, my goal is to turn every project into a story worth remembering.</p>
+        <figure class="about-chair">
+          <video src="assets/about-chair.mp4" poster="assets/about-chair.jpg" autoplay muted loop playsinline preload="auto" aria-label="Saeed walks in and sits down on a chair under a studio light"></video>
+        </figure>
         <div class="stats">
           <div class="stat"><b>12</b><span>Films shown here</span></div>
           <div class="stat"><b>9</b><span>Photos shown here</span></div>
