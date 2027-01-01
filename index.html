@@ -5,20 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saeed Ansari Kazaj — Photography, Videography &amp; Editing in Trieste</title>
 <meta name="description" content="Portfolio of Saeed Ansari Kazaj, photographer and videographer based in Trieste, Italy: photography, editing, and videography &amp; editing for brands, venues and events.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Saeed Ansari Kazaj">
-<meta property="og:title" content="Saeed Ansari Kazaj — Photography, Videography &amp; Editing in Trieste">
-<meta property="og:description" content="Portfolio of Saeed Ansari Kazaj, photographer and videographer based in Trieste, Italy: photography, editing, and videography &amp; editing for brands, venues and events.">
-<meta property="og:url" content="https://saeedansarikazaj.github.io/">
-<meta property="og:image" content="https://saeedansarikazaj.github.io/assets/og-cover.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Saeed Ansari Kazaj — Photography, Videography &amp; Editing in Trieste">
-<meta name="twitter:description" content="Portfolio of Saeed Ansari Kazaj, photographer and videographer based in Trieste, Italy.">
-<meta name="twitter:image" content="https://saeedansarikazaj.github.io/assets/og-cover.jpg">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050C0E'/%3E%3Ctext x='8' y='42' font-family='Georgia,serif' font-size='28' fill='%23EAF2F1'%3ESA%3C/text%3E%3Ctext x='44' y='42' font-family='Georgia,serif' font-size='28' fill='%23E99320'%3E/%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -117,6 +105,31 @@
   .banner-fx{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
   .banner-fx span,.banner-fx div{position:absolute;pointer-events:none}
   .banner-fx.fx-paused *{animation-play-state:paused!important}
+
+  /* Saeed's head, cut out of the banner photo itself over an
+     inpainted patch of the wall behind it, so it can move: a slow
+     sway as he looks up at the window light, then a nod on the
+     clapperboard's snap (same 5s beat and phase as the clap).
+     The pivot sits at the base of the neck, inside the collar. */
+  .banner-fx .fx-head-bg,.banner-fx .fx-head{
+    position:absolute;left:60.5%;top:34.8%;width:22%;height:auto;
+    pointer-events:none;
+  }
+  .banner-fx .fx-head{
+    transform-origin:45.5% 85%;
+    will-change:transform;
+    animation:fx-head-nod 5s ease-in-out -3.2s infinite;
+  }
+  @keyframes fx-head-nod{
+    0%,100%{transform:rotate(0deg) translateY(0)}
+    18%{transform:rotate(-2.4deg) translateY(-0.7%)}
+    36%{transform:rotate(1.7deg) translateY(0.9%)}
+    54%{transform:rotate(-1.9deg) translateY(-0.5%)}
+    68%{transform:rotate(-3.3deg) translateY(-1%)}
+    78%{transform:rotate(2.9deg) translateY(1.4%)}
+    84%{transform:rotate(-1.3deg) translateY(-0.4%)}
+    90%{transform:rotate(1.5deg) translateY(0.8%)}
+  }
 
   /* warm shaft of window light, slowly breathing */
   .fx-window-light{
@@ -879,6 +892,20 @@
     .btn:hover,.big-play:hover span,.photo-card:hover img,.thumb:hover{transform:none}
   }
 </style>
+<meta name="description" content="Portfolio of Saeed Ansari Kazaj, photographer and videographer based in Trieste, Italy: photography, editing, and videography &amp; editing for brands, venues and events.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saeed Ansari Kazaj">
+<meta property="og:title" content="Saeed Ansari Kazaj — Photography, Videography &amp; Editing in Trieste">
+<meta property="og:description" content="Portfolio of Saeed Ansari Kazaj, photographer and videographer based in Trieste, Italy: photography, editing, and videography &amp; editing for brands, venues and events.">
+<meta property="og:url" content="https://saeedansarikazaj.github.io/">
+<meta property="og:image" content="https://saeedansarikazaj.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saeed Ansari Kazaj — Photography, Videography &amp; Editing in Trieste">
+<meta name="twitter:description" content="Portfolio of Saeed Ansari Kazaj, photographer and videographer based in Trieste, Italy.">
+<meta name="twitter:image" content="https://saeedansarikazaj.github.io/assets/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050C0E'/%3E%3Ctext x='8' y='42' font-family='Georgia,serif' font-size='28' fill='%23EAF2F1'%3ESA%3C/text%3E%3Ctext x='44' y='42' font-family='Georgia,serif' font-size='28' fill='%23E99320'%3E/%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -890,6 +917,8 @@
       <div class="hero-banner-frame">
         <img src="assets/hero-banner.jpg" alt="Saeed Ansari seated in a director's chair in his editing studio, looking up toward the window light, with storyboards, editing monitors, a clapperboard and camera gear around him" width="1086" height="1448" fetchpriority="high">
         <div class="banner-fx" id="bannerFx" aria-hidden="true">
+          <img class="fx-head-bg" src="assets/hero-head-bg.png" alt="" width="238" height="177">
+          <img class="fx-head" src="assets/hero-head.png" alt="" width="238" height="177">
           <div class="fx-window-light"></div>
           <span class="fx-ray fx-ray-1"></span>
           <span class="fx-ray fx-ray-2"></span>
