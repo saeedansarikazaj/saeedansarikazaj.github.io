@@ -106,30 +106,6 @@
   .banner-fx span,.banner-fx div{position:absolute;pointer-events:none}
   .banner-fx.fx-paused *{animation-play-state:paused!important}
 
-  /* Saeed's head, cut out of the banner photo itself over an
-     inpainted patch of the wall behind it, so it can move: a slow
-     sway as he looks up at the window light, then a nod on the
-     clapperboard's snap (same 5s beat and phase as the clap).
-     The pivot sits at the base of the neck, inside the collar. */
-  .banner-fx .fx-head-bg,.banner-fx .fx-head{
-    position:absolute;left:60.5%;top:34.8%;width:22%;height:auto;
-    pointer-events:none;
-  }
-  .banner-fx .fx-head{
-    transform-origin:45.5% 85%;
-    will-change:transform;
-    animation:fx-head-nod 5s ease-in-out -3.2s infinite;
-  }
-  @keyframes fx-head-nod{
-    0%,100%{transform:rotate(0deg) translate(0,0)}
-    18%{transform:rotate(-4.6deg) translate(-0.9%,-1.3%)}
-    36%{transform:rotate(3.2deg) translate(0.6%,1.5%)}
-    54%{transform:rotate(-3.7deg) translate(-0.7%,-1%)}
-    68%{transform:rotate(-5.6deg) translate(-1.1%,-1.8%)}
-    78%{transform:rotate(5.1deg) translate(0.9%,2.4%)}
-    84%{transform:rotate(-2.3deg) translate(-0.4%,-0.7%)}
-    90%{transform:rotate(2.7deg) translate(0.5%,1.2%)}
-  }
 
   /* warm shaft of window light, slowly breathing */
   .fx-window-light{
@@ -391,9 +367,6 @@
     .fx-lamp-glow,.fx-lamp-core,.fx-bulb-glow,.fx-bulb-core,.fx-window-light{
       animation:fx-glow-fade 6s ease-in-out infinite!important;
     }
-    /* the head sway was asked for explicitly, so it keeps moving
-       even when the device asks for reduced motion */
-    .banner-fx .fx-head{animation:fx-head-nod 5s ease-in-out -3.2s infinite!important}
   }
   @keyframes fx-glow-fade{0%,100%{opacity:.55}50%{opacity:1}}
   .hero-banner img{
@@ -920,8 +893,6 @@
       <div class="hero-banner-frame">
         <img src="assets/hero-banner.jpg" alt="Saeed Ansari seated in a director's chair in his editing studio, looking up toward the window light, with storyboards, editing monitors, a clapperboard and camera gear around him" width="1086" height="1448" fetchpriority="high">
         <div class="banner-fx" id="bannerFx" aria-hidden="true">
-          <img class="fx-head-bg" src="assets/hero-head-bg.png" alt="" width="238" height="177">
-          <img class="fx-head" src="assets/hero-head.png" alt="" width="238" height="177">
           <div class="fx-window-light"></div>
           <span class="fx-ray fx-ray-1"></span>
           <span class="fx-ray fx-ray-2"></span>
